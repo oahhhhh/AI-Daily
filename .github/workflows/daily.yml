@@ -1,0 +1,61 @@
+name: Build AI Daily
+
+on:
+  schedule:
+    # 每天 UTC 0:00 跑一次 = 北京时间 08:00
+    - cron: "0 0 * * *"
+  workflow_dispatch:  # 允许手动触发（方便首次测试）
+  push:
+    branches: [main]  # 推到 main 也触发（方便测试）
+
+# Pages 部署所需权限
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# 避免并发冲突
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Crawl sources
+        run: python scripts/crawler.py
+
+      - name: Score & pick Top 10
+        run: python scripts/score.py
+
+      - name: Render HTML
+        run: python scripts/render.py
+
+      - name: Upload artifact for Pages
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

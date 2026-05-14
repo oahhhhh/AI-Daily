@@ -1,0 +1,171 @@
+{
+  "date": "2026-05-14",
+  "generated_at": "2026-05-14T06:29:56.163613+00:00",
+  "total_crawled": 227,
+  "top10": [
+    {
+      "title": "Show HN: Nimbalyst open source Obsidian, Codex app, and Linear for coding agents",
+      "url": "https://github.com/nimbalyst/nimbalyst",
+      "source": "Hacker News",
+      "category": "product",
+      "points": 7,
+      "comments": 1,
+      "published": "2026-05-12",
+      "summary": "",
+      "_score": 53.32,
+      "_matched": [
+        "agent",
+        "agents",
+        "codex",
+        "coding agent",
+        "open source"
+      ]
+    },
+    {
+      "title": "Launch HN: Voker (YC S24) – Analytics for AI Agents",
+      "url": "https://voker.ai",
+      "source": "Hacker News",
+      "category": "product",
+      "points": 55,
+      "comments": 22,
+      "published": "2026-05-12",
+      "summary": "",
+      "_score": 39.49,
+      "_matched": [
+        "agent",
+        "agents",
+        "launch"
+      ]
+    },
+    {
+      "title": "The Trillion-Parameter Dilemma: MiMo-V2.5-Pro went open-source (1.02T params). Is self-hosting worth it when the API costs $70 for 387M tokens?",
+      "url": "https://reddit.com/r/LocalLLaMA/comments/1tbtinr/the_trillionparameter_dilemma_mimov25pro_went/",
+      "source": "r/LocalLLaMA",
+      "category": "model_release",
+      "points": 49,
+      "comments": 91,
+      "published": "2026-05-13",
+      "summary": "Xiaomi open-sourced MiMo-V2.5-Pro. 1.02 trillion parameters, 42B active (MoE), 1M context, MIT license. On paper, this is exciting. In practice, I'm stuck on the math.\n\n**What I've been doing with it**\n\nI've been running V2.5-Pro via the API through Claude Code for autonomous coding sessions, not on",
+      "_score": 37.61,
+      "_matched": [
+        "autonomous",
+        "claude code",
+        "open-source",
+        "claude"
+      ]
+    },
+    {
+      "title": "Show HN: Dragoman – Multi-model routing for Claude Code via sub-agents",
+      "url": "https://github.com/asakin/dragoman",
+      "source": "Hacker News",
+      "category": "news",
+      "points": 1,
+      "comments": 0,
+      "published": "2026-05-12",
+      "summary": "",
+      "_score": 30.97,
+      "_matched": [
+        "agent",
+        "agents",
+        "sub-agent",
+        "claude code",
+        "rag"
+      ]
+    },
+    {
+      "title": "How many of you tried BeeLlama.cpp? How's it? Agentic coding possible with 8GB VRAM?",
+      "url": "https://reddit.com/r/LocalLLaMA/comments/1tbshsl/how_many_of_you_tried_beellamacpp_hows_it_agentic/",
+      "source": "r/LocalLLaMA",
+      "category": "discussion",
+      "points": 15,
+      "comments": 59,
+      "published": "2026-05-13",
+      "summary": "We'll be getting those features(check bottom link) on mainline soon or later anyway. But for now this fork could be useful to see the full potential of our poor GPUs(and also big, large GPUs).\n\nAny 8GB VRAM(and 32GB RAM) folks already doing Agentic coding with models(@ Q4 at least) like Qwen3.6-35B-",
+      "_score": 27.25,
+      "_matched": [
+        "agent",
+        "agentic",
+        "qwen",
+        "llama"
+      ]
+    },
+    {
+      "title": "Continual Harness: Online Adaptation for Self-Improving Foundation Agents [R]",
+      "url": "https://reddit.com/r/MachineLearning/comments/1tcmj6v/continual_harness_online_adaptation_for/",
+      "source": "r/MachineLearning",
+      "category": "discussion",
+      "points": 2,
+      "comments": 0,
+      "published": "2026-05-14",
+      "summary": "https://preview.redd.it/p9cd2zmfy01h1.png?width=2000&amp;format=png&amp;auto=webp&amp;s=a8e99bac438c2505d97ed3716983aa731da855f8\n\nSharing a new paper from the GPP and PokeAgent teams. Gemini Plays Pokémon (GPP) was the first AI system to complete Pokémon Blue, Yellow Legacy on hard mode, and Crystal",
+      "_score": 19.49,
+      "_matched": [
+        "agent",
+        "agents",
+        "gemini",
+        "first"
+      ]
+    },
+    {
+      "title": "TextGen is now a native desktop app. Open-source alternative to LM Studio (formerly text-generation-webui).",
+      "url": "https://reddit.com/r/LocalLLaMA/comments/1tbyyee/textgen_is_now_a_native_desktop_app_opensource/",
+      "source": "r/LocalLLaMA",
+      "category": "discussion",
+      "points": 575,
+      "comments": 181,
+      "published": "2026-05-13",
+      "summary": "Hi all,\n\nI have been making a lot of updates to my project, and I wanted to share them here.\n\nTextGen (previously text-generation-webui, also known as my username oobabooga or ooba) has been in development since December 2022, before LLaMa and llama.cpp existed.\n\nIn the last two months, the project ",
+      "_score": 19.26,
+      "_matched": [
+        "open-source",
+        "llama"
+      ]
+    },
+    {
+      "title": "MediaTek 发布 AI 与游戏开发新工具，聚焦端侧智能体与移动图形能力",
+      "url": "https://www.infoq.cn/article/i1arV0AXjw1xSdXt3kzv?utm_source=rss&utm_medium=article",
+      "source": "InfoQ AI",
+      "category": "open_source",
+      "points": 0,
+      "comments": 0,
+      "published": "Wed, 13 Ma",
+      "summary": "点击查看原文>",
+      "_score": 15.96,
+      "_matched": [
+        "智能体",
+        "发布"
+      ]
+    },
+    {
+      "title": "WebHarbor - We \"dock\" the real websites into local for web agents! [R]",
+      "url": "https://reddit.com/r/MachineLearning/comments/1tcl9ud/webharbor_we_dock_the_real_websites_into_local/",
+      "source": "r/MachineLearning",
+      "category": "discussion",
+      "points": 0,
+      "comments": 0,
+      "published": "2026-05-14",
+      "summary": "Hello! Excited to share our latest community-driven research project: [**WebHarbor: Docking Real Websites for Evolving GUI Agent Environments**](https://aiming-lab.github.io/webharbor.github.io)!\n\n**TL;DR**: 15 popular websites (Amazon, GitHub, BBC News, arXiv, Booking, Hugging Face, etc.) packaged ",
+      "_score": 13.68,
+      "_matched": [
+        "agent",
+        "agents"
+      ]
+    },
+    {
+      "title": "智能体成新型攻击入口？模型上线前OpenAI内部到底审什么？董事会成员首次详解",
+      "url": "https://www.infoq.cn/article/9lIsQifBWYzKi9j3D88I?utm_source=rss&utm_medium=article",
+      "source": "InfoQ AI",
+      "category": "news",
+      "points": 0,
+      "comments": 0,
+      "published": "Wed, 13 Ma",
+      "summary": "点击查看原文>",
+      "_score": 9.97,
+      "_matched": [
+        "智能体",
+        "openai",
+        "首次"
+      ]
+    }
+  ]
+}

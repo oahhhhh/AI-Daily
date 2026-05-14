@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Daily · {{ date }}</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,600&family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Serif+SC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f5f1e8; --bg-elev: #ffffff;
+    --ink: #1a1815; --ink-2: #3a3530; --muted: #807870;
+    --line: #d4ccbc; --line-soft: #e6dfd0;
+    --accent: #b8421e; --accent-soft: rgba(184, 66, 30, 0.08);
+    --highlight: #f0d878; --green: #2d6a4f;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #16140f; --bg-elev: #1d1a14;
+      --ink: #ede7d8; --ink-2: #c8c0ad; --muted: #8a8472;
+      --line: #2e2a22; --line-soft: #232017;
+      --accent: #e8825c; --accent-soft: rgba(232, 130, 92, 0.1);
+      --highlight: rgba(240, 216, 120, 0.22); --green: #6fbf7c;
+    }
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--bg); color: var(--ink);
+    font-family: 'Newsreader', 'Noto Serif SC', Georgia, serif;
+    font-size: 16px; line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; text-decoration: none; }
+  ::selection { background: var(--highlight); color: var(--ink); }
+  .mono { font-family: 'IBM Plex Mono', monospace; }
+  .wrap { max-width: 780px; margin: 0 auto; padding: 0 28px; }
+
+  header { padding: 56px 0 24px; }
+  .pretitle {
+    font-family: 'IBM Plex Mono', monospace; font-size: 11px;
+    letter-spacing: 0.22em; text-transform: uppercase; color: var(--muted);
+    margin-bottom: 22px; display: flex; align-items: center; gap: 12px;
+  }
+  .pretitle::before { content: ''; width: 32px; height: 1px; background: currentColor; }
+  .pretitle .dot {
+    width: 7px; height: 7px; border-radius: 50%; background: var(--green);
+    animation: ping 2s infinite;
+  }
+  @keyframes ping {
+    0%, 100% { box-shadow: 0 0 0 0 currentColor; opacity: 1; }
+    50% { box-shadow: 0 0 0 5px transparent; opacity: 0.6; }
+  }
+  .masthead {
+    font-family: 'Newsreader', serif; font-weight: 700;
+    font-size: clamp(54px, 9vw, 88px); line-height: 0.92;
+    letter-spacing: -0.035em; margin-bottom: 4px;
+  }
+  .masthead em { font-style: italic; font-weight: 400; color: var(--accent); }
+  .lede {
+    font-size: 17.5px; line-height: 1.55; color: var(--ink-2);
+    max-width: 580px; margin-top: 18px; font-style: italic;
+  }
+  .lede b { font-style: normal; color: var(--ink); font-weight: 600; }
+  .ornament {
+    display: flex; align-items: center; gap: 16px; margin: 28px 0 0;
+    font-family: 'IBM Plex Mono', monospace; font-size: 10px;
+    letter-spacing: 0.3em; text-transform: uppercase; color: var(--muted);
+  }
+  .ornament .line { flex: 1; height: 1px; background: var(--ink); opacity: 0.4; }
+  .issue-bar {
+    margin-top: 18px; padding: 14px 0;
+    border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+    display: flex; justify-content: space-between; align-items: center;
+    font-family: 'IBM Plex Mono', monospace; font-size: 11px;
+    letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted);
+    flex-wrap: wrap; gap: 12px;
+  }
+  .issue-bar b { color: var(--ink); font-weight: 500; }
+
+  .filters {
+    margin: 36px 0 12px; display: flex; align-items: center; gap: 6px;
+    flex-wrap: wrap; font-family: 'IBM Plex Mono', monospace; font-size: 12px;
+  }
+  .filters .lbl {
+    color: var(--muted); letter-spacing: 0.18em; text-transform: uppercase;
+    margin-right: 12px;
+  }
+  .filters button {
+    background: transparent; border: 1px solid var(--line);
+    padding: 5px 12px; color: var(--ink-2); cursor: pointer;
+    font: inherit; border-radius: 2px; transition: all 0.18s ease;
+  }
+  .filters button:hover { color: var(--ink); border-color: var(--ink-2); }
+  .filters button.active {
+    color: var(--bg); background: var(--ink); border-color: var(--ink);
+  }
+
+  .featured {
+    margin: 32px 0 0; padding: 36px 0 40px;
+    border-bottom: 1px solid var(--line); position: relative;
+    animation: fadeIn 0.6s ease-out;
+  }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+  .featured .ribbon {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-family: 'IBM Plex Mono', monospace; font-size: 10px;
+    letter-spacing: 0.28em; text-transform: uppercase;
+    color: var(--accent); margin-bottom: 18px; font-weight: 600;
+  }
+  .featured .ribbon::before { content: '◆'; font-size: 11px; }
+  .featured h2 {
+    font-family: 'Newsreader', 'Noto Serif SC', serif; font-weight: 700;
+    font-size: clamp(30px, 4.2vw, 40px); line-height: 1.12;
+    letter-spacing: -0.02em; margin-bottom: 18px;
+  }
+  .featured h2 a {
+    background-image: linear-gradient(var(--accent), var(--accent));
+    background-size: 0 2px; background-repeat: no-repeat;
+    background-position: 0 100%; transition: background-size 0.4s, color 0.2s;
+    padding-bottom: 2px;
+  }
+  .featured h2 a:hover { color: var(--accent); background-size: 100% 2px; }
+  .featured .desc {
+    font-size: 18px; line-height: 1.62; color: var(--ink-2); margin-bottom: 22px;
+  }
+  .featured .desc::first-letter {
+    font-family: 'Newsreader', serif; font-size: 52px; font-weight: 700;
+    float: left; line-height: 0.9; padding: 6px 8px 0 0; color: var(--accent);
+  }
+  .meta-line {
+    display: flex; align-items: center; gap: 10px;
+    font-family: 'IBM Plex Mono', monospace; font-size: 11px;
+    color: var(--muted); flex-wrap: wrap;
+  }
+  .meta-line .pill {
+    background: var(--accent); color: var(--bg); padding: 3px 10px;
+    border-radius: 2px; font-weight: 500; letter-spacing: 0.12em;
+    text-transform: uppercase; font-size: 10px;
+  }
+  .meta-line .sep { opacity: 0.4; }
+  .meta-line .score-final {
+    color: var(--accent); font-weight: 600;
+    border-left: 1px solid var(--line); padding-left: 10px; margin-left: 4px;
+  }
+
+  .section-head {
+    display: flex; align-items: baseline; gap: 16px; margin: 48px 0 4px;
+  }
+  .section-head h3 {
+    font-family: 'Newsreader', serif; font-style: italic;
+    font-weight: 600; font-size: 24px; letter-spacing: -0.012em;
+  }
+  .section-head .rule { flex: 1; height: 1px; background: var(--line); }
+  .section-head .count {
+    font-family: 'IBM Plex Mono', monospace; font-size: 11px;
+    color: var(--muted); letter-spacing: 0.15em;
+  }
+
+  .stories { list-style: none; counter-reset: story 1; }
+  .story {
+    counter-increment: story; padding: 28px 0;
+    border-bottom: 1px solid var(--line-soft);
+    display: grid; grid-template-columns: 64px 1fr; gap: 18px;
+    transition: transform 0.25s cubic-bezier(0.2, 0.7, 0.3, 1);
+  }
+  .story:hover { transform: translateX(3px); }
+  .story:last-child { border-bottom: none; }
+  .story .num {
+    font-family: 'Newsreader', serif; font-style: italic;
+    font-weight: 400; font-size: 36px; color: var(--accent);
+    line-height: 1; padding-top: 4px; opacity: 0.75;
+  }
+  .story .num::before { content: counter(story, decimal-leading-zero); }
+  .story-head {
+    display: flex; align-items: center; gap: 8px; margin-bottom: 8px;
+    flex-wrap: wrap; font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px; color: var(--muted);
+  }
+  .tag {
+    display: inline-block; padding: 2px 9px; border-radius: 2px;
+    font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase;
+    font-weight: 500;
+  }
+  .tag-open_source { background: rgba(45,106,79,0.14); color: var(--green); }
+  .tag-product { background: var(--accent-soft); color: var(--accent); }
+  .tag-model_release { background: rgba(102,76,193,0.13); color: #8b6fcb; }
+  .tag-discussion { background: rgba(160,140,90,0.16); color: #9a8552; }
+  .tag-research, .tag-paper { background: rgba(60,120,180,0.13); color: #4c84b8; }
+  .tag-news, .tag-industry { background: rgba(120,120,120,0.18); color: var(--muted); }
+  @media (prefers-color-scheme: dark) {
+    .tag-open_source { background: rgba(111,191,124,0.18); }
+    .tag-model_release { background: rgba(160,135,220,0.2); color: #b8a3e6; }
+    .tag-discussion { background: rgba(200,180,130,0.18); color: #c6b58a; }
+    .tag-research, .tag-paper { background: rgba(110,170,220,0.2); color: #8cb8de; }
+  }
+  .story h4 {
+    font-family: 'Newsreader', 'Noto Serif SC', serif; font-weight: 600;
+    font-size: 20px; line-height: 1.32; margin-bottom: 10px;
+    letter-spacing: -0.008em;
+  }
+  .story h4 a {
+    background-image: linear-gradient(currentColor, currentColor);
+    background-size: 0 1px; background-repeat: no-repeat;
+    background-position: 0 100%; transition: background-size 0.3s, color 0.2s;
+  }
+  .story h4 a:hover { color: var(--accent); background-size: 100% 1px; }
+  .story p {
+    font-size: 15px; line-height: 1.62; color: var(--ink-2); margin-bottom: 14px;
+  }
+  .story-foot {
+    display: flex; align-items: center; gap: 12px;
+    font-family: 'IBM Plex Mono', monospace; font-size: 11px;
+    color: var(--muted); flex-wrap: wrap;
+  }
+  .score-badge { color: var(--accent); font-weight: 600; }
+  .matched code {
+    background: var(--line-soft); color: var(--ink-2);
+    padding: 1px 5px; border-radius: 2px; margin-right: 3px;
+    font-size: 10px;
+  }
+  .hidden { display: none; }
+
+  footer {
+    margin-top: 72px; padding: 36px 0 80px;
+    border-top: 3px double var(--ink);
+    font-family: 'IBM Plex Mono', monospace; font-size: 12px;
+    color: var(--muted); line-height: 1.75;
+  }
+  footer .colophon {
+    font-family: 'Newsreader', serif; font-style: italic;
+    font-size: 15px; color: var(--ink-2); margin: 0 0 24px;
+    text-align: center;
+  }
+  footer details {
+    margin-top: 12px; border-top: 1px dashed var(--line); padding-top: 14px;
+  }
+  footer summary {
+    cursor: pointer; color: var(--ink); letter-spacing: 0.12em;
+    text-transform: uppercase; font-size: 11px; font-weight: 500;
+  }
+  footer summary:hover { color: var(--accent); }
+  footer .detail {
+    margin-top: 14px; padding: 16px 18px; background: var(--bg-elev);
+    border-left: 2px solid var(--accent); border-radius: 0 4px 4px 0;
+    font-size: 12px; line-height: 1.78;
+  }
+  footer .detail code { color: var(--accent); font-weight: 500; }
+  footer .detail b { color: var(--ink); font-weight: 500; }
+  .credit {
+    margin-top: 32px; text-align: center; font-size: 10.5px;
+    letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted);
+  }
+  .credit b { color: var(--ink); }
+
+  @media (max-width: 600px) {
+    .wrap { padding: 0 22px; }
+    .story { grid-template-columns: 48px 1fr; gap: 14px; }
+    .story .num { font-size: 28px; }
+    .featured .desc::first-letter { font-size: 42px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="pretitle">
+      <span class="dot"></span>
+      ISSUE {{ date }} · CRAWLED {{ total_crawled }} ITEMS
+    </div>
+    <h1 class="masthead">AI <em>Daily.</em></h1>
+    <div class="ornament">
+      <span class="line"></span>
+      <span>✦ Agent · Apps · OSS ✦</span>
+      <span class="line"></span>
+    </div>
+    <p class="lede">
+      每日聚焦 <b>Agent 框架</b>、<b>AI 应用</b>与<b>开源工具链</b>——
+      由规则打分系统从 {{ total_crawled }} 条候选中筛出。
+    </p>
+    <div class="issue-bar">
+      <span>已抓取 <b>{{ total_crawled }}</b> 条</span>
+      <span>头条 <b>{{ top10|length }}</b> 条</span>
+      <span>生成时间 <b>{{ generated_at_short }}</b></span>
+    </div>
+  </header>
+
+  <nav class="filters" id="filters">
+    <span class="lbl">// FILTER</span>
+    <button class="active" data-f="all">全部</button>
+    <button data-f="product">产品</button>
+    <button data-f="open_source">开源</button>
+    <button data-f="model_release">模型</button>
+    <button data-f="paper">论文</button>
+    <button data-f="discussion">讨论</button>
+  </nav>
+
+  {# 头条 #}
+  {% set top = top10[0] %}
+  <article class="featured">
+    <div class="ribbon">Today's Top Story</div>
+    <h2><a href="{{ top.url }}" target="_blank" rel="noopener">{{ top.title }}</a></h2>
+    <p class="desc">{{ top.summary or top.title }}</p>
+    <div class="meta-line">
+      <span class="pill">{{ label[top.category] }}</span>
+      <span>{{ top.source }}</span>
+      <span class="sep">·</span>
+      <span>{{ top.published }}{{ heat(top) }}</span>
+      <span class="score-final">SCORE {{ "%.1f"|format(top._score) }}</span>
+    </div>
+  </article>
+
+  <div class="section-head">
+    <h3>More Stories</h3>
+    <span class="rule"></span>
+    <span class="count">02 — {{ "%02d"|format(top10|length) }}</span>
+  </div>
+
+  <ol class="stories">
+    {% for it in top10[1:] %}
+    <li class="story" data-cat="{{ it.category }}">
+      <span class="num"></span>
+      <div>
+        <div class="story-head">
+          <span class="tag tag-{{ it.category }}">{{ label[it.category] }}</span>
+          <span>{{ it.source }}</span>
+          <span style="opacity:0.5">·</span>
+          <span>{{ it.published }}</span>
+        </div>
+        <h4><a href="{{ it.url }}" target="_blank" rel="noopener">{{ it.title }}</a></h4>
+        {% if it.summary %}<p>{{ it.summary }}</p>{% endif %}
+        <div class="story-foot">
+          <span class="score-badge">{{ "%.1f"|format(it._score) }}</span>
+          <span>{{ heat(it).lstrip(' ·') or '—' }}</span>
+          {% if it._matched %}
+          <span style="opacity:0.4">|</span>
+          <span class="matched">
+            {% for kw in it._matched[:3] %}<code>{{ kw }}</code>{% endfor %}
+          </span>
+          {% endif %}
+        </div>
+      </div>
+    </li>
+    {% endfor %}
+  </ol>
+
+  <footer>
+    <p class="colophon">“一份给开发者的、关于 agent 与 AI 应用的日报。”</p>
+    <div><b style="color:var(--ink)">数据源</b> / Hacker News · GitHub Trending · arXiv · Reddit · 机器之心 · 量子位 · InfoQ AI</div>
+    <div><b style="color:var(--ink)">主题</b> / Agent / Apps / 开源工具链 — 排除产业八卦、纯安全资讯</div>
+    <details>
+      <summary>· 打分公式</summary>
+      <div class="detail">
+        <code>score = (keywords + log(heat) + recency) × source_w × category_w</code><br><br>
+        <b>关键词</b>：<code>agentic +9</code> · <code>multi-agent +9</code> · <code>mcp +8</code> · <code>coding agent +9</code><br>
+        <b>降权</b>：<code>融资 / 营收 / IPO -2~-3</code><br>
+        <b>来源权重</b>：GitHub Trending ×1.15 · 机器之心 ×1.05 · 36kr ×0.75<br>
+        <b>类别权重</b>：开源 ×1.4 · 产品 ×1.3 · 行业 ×0.6<br>
+        <b>多样性</b>：每来源最多 3 条
+      </div>
+    </details>
+    <p class="credit"><b>AI Daily</b> · Curated by rules, not humans · Auto-built by GitHub Actions</p>
+  </footer>
+</div>
+
+<script>
+document.querySelectorAll('#filters button').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('#filters button').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const cat = btn.dataset.f;
+    document.querySelectorAll('.story').forEach(el => {
+      el.classList.toggle('hidden', cat !== 'all' && el.dataset.cat !== cat);
+    });
+  });
+});
+</script>
+</body>
+</html>
